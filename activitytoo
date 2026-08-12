@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search for a Value</title>
+</head>
+
+<body>
+
+    <h2>Search for a Value</h2>
+
+    <form onsubmit="startProgram(); return false;">
+        <label>Enter Array Size:</label>
+        <input type="number" id="arraySize" min="1">
+        <button type="submit">Start</button>
+    </form>
+
+    <hr>
+
+    <div id="output"></div>
+
+    <script>
+        var arr = [];
+        var size = 0;
+        var currentIndex = 0;
+
+        function startProgram() {
+            size = parseInt(document.getElementById("arraySize").value);
+
+            if (isNaN(size) || size <= 0) {
+                alert("Please enter a valid array size.");
+                return;
+            }
+
+            arr = [];
+            currentIndex = 0;
+
+            document.getElementById("output").innerHTML = "";
+
+            getNextValue();
+        }
+
+        function getNextValue() {
+
+            if (currentIndex >= size) {
+                displayArray();
+                searchValue();
+                return;
+            }
+
+            var value = prompt("Enter value for Index " + currentIndex);
+
+            if (value === null) {
+                return;
+            }
+
+            value = Number(value);
+
+            if (isNaN(value)) {
+                alert("Please enter a valid number.");
+                getNextValue();
+                return;
+            }
+
+            arr[currentIndex] = value;
+
+            currentIndex++;
+
+            displayArray();
+
+            getNextValue();
+        }
+
+        function displayArray() {
+
+            var output = "";
+
+            output += "<h3>Array Elements</h3>";
+
+            output += "<table border='1' cellpadding='5'>";
+
+            output += "<tr>";
+            output += "<th>Index</th>";
+
+            for (var i = 0; i < arr.length; i++) {
+                output += "<td>" + i + "</td>";
+            }
+
+            output += "</tr>";
+
+            output += "<tr>";
+            output += "<th>Value</th>";
+
+            for (var i = 0; i < arr.length; i++) {
+                output += "<td>" + arr[i] + "</td>";
+            }
+
+            output += "</tr>";
+
+            output += "</table>";
+
+            document.getElementById("output").innerHTML = output;
+        }
+
+        function searchValue() {
+
+            var search = prompt("Enter value to search:");
+
+            if (search === null) {
+                return;
+            }
+
+            search = Number(search);
+
+            if (isNaN(search)) {
+                alert("Please enter a valid number.");
+                searchValue();
+                return;
+            }
+
+            var found = false;
+            var foundIndex = -1;
+
+            // Manually check every array element
+            for (var i = 0; i < arr.length; i++) {
+
+                if (arr[i] === search) {
+                    found = true;
+                    foundIndex = i;
+                    break;
+                }
+            }
+
+            var result = "";
+
+            result += "<h3>Search Result</h3>";
+
+            if (found) {
+                result += "<p><b>Value:</b> " + search + "</p>";
+                result += "<p><b>Index:</b> " + foundIndex + "</p>";
+                result += "<p>Value " + search + " was found at index " + foundIndex + ".</p>";
+            }
+            else {
+                result += "<p>Value " + search + " does not exist in the array.</p>";
+            }
+
+            document.getElementById("output").innerHTML += result;
+        }
+    </script>
+
+</body>
+</html>
